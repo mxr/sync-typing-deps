@@ -102,5 +102,7 @@ Hooks matched:
 - `id: mypy` in a repo whose URL contains `mirrors-mypy`
 - `id: ty` in a repo whose URL contains `mirrors-ty`
 - `id: pyright` in a repo whose URL contains `pyright-pre-commit`
+- `id: pyrefly-check` in a repo whose URL contains `pyrefly-pre-commit`
+- `id: zuban` in a repo whose URL contains `zuban-pre-commit`
 
 `additional_dependencies` is rewritten as a sorted block list. Comments and unrelated YAML formatting are preserved.
