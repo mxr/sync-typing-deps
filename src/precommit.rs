@@ -7,6 +7,8 @@ pub fn is_typing_hook(repo_url: &str, hook_id: &str) -> bool {
     (hook_id == "mypy" && repo_url.contains("mirrors-mypy"))
         || (hook_id == "ty" && repo_url.contains("mirrors-ty"))
         || (hook_id == "pyright" && repo_url.contains("pyright-pre-commit"))
+        || (hook_id == "pyrefly-check" && repo_url.contains("pyrefly-pre-commit"))
+        || (hook_id == "zuban" && repo_url.contains("zuban-pre-commit"))
 }
 
 /// Update typing-hook `additional_dependencies` in a pre-commit config file.
@@ -178,6 +180,24 @@ mod tests {
     #[case("https://github.com/mxr/pyright-pre-commit", "pyright", true)]
     #[case("https://github.com/mxr/pyright-pre-commit", "check-something", false)]
     #[case("https://example.com/some-repo", "pyright", false)]
+    #[case(
+        "https://github.com/pyrefly-org/pyrefly-pre-commit",
+        "pyrefly-check",
+        true
+    )]
+    #[case(
+        "https://github.com/pyrefly-org/pyrefly-pre-commit",
+        "pyrefly-coverage-check",
+        false
+    )]
+    #[case("https://example.com/some-repo", "pyrefly-check", false)]
+    #[case("https://github.com/zubanls/zuban-pre-commit", "zuban", true)]
+    #[case(
+        "https://github.com/zubanls/zuban-pre-commit",
+        "check-something",
+        false
+    )]
+    #[case("https://example.com/some-repo", "zuban", false)]
     fn test_is_typing_hook(#[case] url: &str, #[case] id: &str, #[case] expected: bool) {
         assert_eq!(is_typing_hook(url, id), expected);
     }
